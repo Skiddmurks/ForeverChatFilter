@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: ForeverFilter
+## Notes: Custom keyword chat spam filter with + combos, watchlist alerts, soft-mute list, per-channel targeting, anti-spam heuristics, and import/export for WoW Forever.
+## Author: YOUR_USERNAME
+## Version: 1.1.0
+## X-Category: Chat & Communication
+## X-License: MIT
+## X-Donate: https://buymeacoffee.com/YOUR_USERNAME
+## X-Curse-Project-ID:
+## SavedVariables: ForeverFilterDB
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+
+Core\Config.lua
+Core\Filter.lua
+UI\Widgets.lua
+UI\Window.lua
+Core\Main.lua
