@@ -5,6 +5,6 @@ window.SITE_CONFIG = {
   authorName: "YOUR_USERNAME",
   githubUrl: "https://github.com/YOUR_USERNAME/ForeverFilter",
   curseforgeUrl: "https://www.curseforge.com/wow/addons/foreverfilter",
-  buyMeACoffeeUrl: "https://buymeacoffee.com/YOUR_USERNAME",
+  buyMeACoffeeUrl: "https://buymeacoffee.com/foreverfilter",
   issuesUrl: "https://github.com/YOUR_USERNAME/ForeverFilter/issues",
 };
