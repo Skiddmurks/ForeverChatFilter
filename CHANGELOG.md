@@ -1,31 +1,17 @@
 # Changelog
 
-## 1.2.0 - 2026-12-31
-- **Integrated Chat-Box Blocked Counter:** Compact `FF: X` pill anchored neatly next to the chat frame tabs (left-click opens **Blocked Log**, right-click pauses/resumes, toggle with Settings checkbox or `/ff counter`). Parented to `UIParent` for zero Blizzard chat frame taint.
-- **Exclusion (`-`) Terms in Rules:** Combine `+` AND terms with whitespace-bounded ` - ` exclusions (e.g. `wts + boost - free`, `lfm + strat - live`), while keeping hyphenated words like `semi-hardcore` intact.
-- **Watchlist Power-Ups:** Fade-out on-screen alert banner (with hover pause & one-click `Whisper`), `Whisper` button + full tooltips on Recent Watch Alerts rows, built-in alert sound picker (`Tell`, `Map Ping`, `Ready Check`, `Raid Warning`, `Auction`) with `Test` button, and optional dungeon/raid quiet mode.
-- **Right-Click Chat Name Soft-Mute:** Uses WoW Forever (`16001`) `Menu.ModifyMenu` to add **ForeverFilter → Soft-Mute (30m) / Permanent / Unmute** on player names directly in chat.
-- **Extra Anti-Spam Guards:** Optional sender burst rate-limiter (catches rotating macros), link-wall blocker (`4+` hyperlinks), and decorative symbol-wall blocker.
-- **Search, Steppers & Top Stats:** Live search bars in **Keywords** and **Blocked Log**, one-click `Test` button on Blocked Log rows, tunable Settings steppers (`Dup`, `Icons`, `Burst`, `Mute`), and Top Rules / Top Spammers in hover tooltips.
-- **Branding:** Configured author (`skiddmurks`), website (`https://skiddmurks.github.io/ForeverFilter/`), and Buy Me a Coffee (`https://buymeacoffee.com/foreverfilter`).
+## 1.0.0 - 2026-12-31
+Initial release of **ForeverChatFilter** for **World of Warcraft: Forever** (`Interface: 16001`).
 
-## 1.1.0 - 2026-12-30
-- **AND / Combo Rules (`+`):** Match multiple required terms in one rule (e.g. `wts + stockades`, `lfm + brd`).
-- **Per-Channel Targeting:** Filter `ALL` public channels, `ONLY` listed channels, or `EXCLUDE` listed channels (e.g. `trade, services, lookingforgroup, world`).
-- **Watchlist Alerts (Reverse Filter):** Highlighted chat alert + optional sound when allowed chat matches words or `+` combos, with its own tab, hit counters, and recent alerts log.
-- **Soft-Mute List & Auto-Mute:** Silence spammers without using Blizzard's 50-slot Ignore cap, with optional timed mutes (`Perm`, `30m`, `2h`, `24h`) and auto-mute after 3 blocked messages.
-- **Smarter Anti-Spam:** Upgraded anti-obfuscation for leetspeak (`b00st`, `g0ld`) and stretched letters (`booooost`), fuzzy duplicate detection (ignores trailing numbers/punctuation), optional raid-icon spam filter (`3+` icons), and optional ALL-CAPS spam filter.
-- **Expanded Sender Protection:** Protects Battle.net friends and Party/Raid members alongside yourself, character friends, and guildmates.
-- **Rule Quality of Life:** Per-rule `ON/OFF` toggle, hit counters, quick `Mute` and `Off` buttons on Blocked Log rows, full-message hover tooltips, and 3 new Forever presets (`+GDKP`, `+Layers`, `+Services`).
-- **Import / Export:** Copy/paste rules (merge or replace) via the new zero-XML-template scrollable dialog, `/ff export`, or `/ff import`.
-- **Floating Badge Button:** Draggable live blocked-counter badge (left-click open, right-click pause/resume, toggle with `/ff badge`).
-
-## 1.0.0 - 2026-12-29
-- Initial release for **World of Warcraft: Forever** (`Interface: 16001`).
-- Zero-XML-template custom keyword chat spam filter built for the modern 12.0/Camelot engine.
-- Uses `ChatFrameUtil.AddMessageEventFilter` (with `ChatFrame_AddMessageEventFilter` fallback) and strict `canaccessvalue` / `issecretvalue` lockdown checks before touching chat strings.
-- Standalone dark UI (`/ff`) with **Keywords**, **Settings**, and **Blocked Log** tabs.
-- Supports substring and whole-word matching, whitelist overrides, anti-obfuscation (`b.o.o.s.t`), 60s duplicate flood blocking, and Friends/Guildmate protection.
-- One-click keyword presets (`+Boosts`, `+Summons`, `+Gold/RMT`, `+Guild Spam`).
-- Live message tester inside the UI and via `/ff test <message>`.
-- Optional Buy Me a Coffee link inside Settings and via `/ff support`.
+- **Zero-XML-Template Architecture:** Pure Lua UI (`BackdropTemplate` only) using `ChatFrameUtil.AddMessageEventFilter` (with fallback) and strict `canaccessvalue` / `issecretvalue` guards for zero taint and `SecretInChatMessagingLockdown` safety.
+- **Custom Keywords, `+` Combos & `-` Exclusions:** Block words, phrases, AND-combos, and whitespace-bounded exclusions (e.g. `wts + boost - free`, keeping hyphenated words like `semi-hardcore` intact). Includes `ANY`/`WORD` matching, per-rule `ON/OFF` toggles, hit counters, and live search.
+- **Whitelist Overrides:** Always allow messages matching whitelisted words (while still firing Watchlist alerts).
+- **Watchlist Alerts & Banner:** Reverse filter for messages you *want* to see (e.g. `lfm + strat - live`). Features a fade-out on-screen banner with hover pause & one-click `Whisper`, `Whisper` buttons + full tooltips on recent alerts, selectable alert sounds (`Tell`, `Map Ping`, `Ready Check`, `Raid Warning`, `Auction`) with `Test` button, and dungeon/raid quiet mode.
+- **Right-Click Soft-Mute & Auto-Mute:** Uses `Menu.ModifyMenu` to add **ForeverChatFilter → Soft-Mute (30m) / Permanent / Unmute** right on player names in chat without using Blizzard's 50-slot Ignore cap. Includes optional timed mutes (`Perm`, `30m`, `2h`, `24h`) and auto-mute after repeat blocks.
+- **Integrated Chat-Box Blocked Counter & Floating Badge:** Compact `FCF: X` pill anchored beside the chat frame tabs (left-click **Blocked Log**, right-click pause/resume, `/fcf counter`) plus an optional draggable floating badge with **Top Rules** & **Top Spammers** tooltips.
+- **Per-Channel Targeting:** Independently toggle Public Channels, Say & Yell, Whispers, and Emotes, and target `ALL`, `ONLY`, or `EXCLUDE` specific public channels.
+- **7 One-Click Forever Presets:** `+Boosts`, `+Summons`, `+Gold/RMT`, `+Guild`, `+GDKP`, `+Layers`, and `+Services`.
+- **Smart Anti-Spam & Steppers:** Leetspeak & stretched-letter anti-obfuscation (`b00st`, `booooost`), fuzzy duplicates, burst flood rate-limiter, raid-icon spam, ALL-CAPS, link-wall (`4+`), and symbol-wall filters — with tunable `-`/`+` steppers in Settings.
+- **Expanded Sender Protection:** Never blocks yourself, guildmates, character friends, Battle.net friends, or party/raid members.
+- **Blocked Log & Import/Export:** Searchable 50-entry Blocked Log with full-message tooltips and quick `Test`/`Off`/`Mute` buttons, plus shareable copy/paste rule lists (merge or replace).
+- **Slash Commands:** `/fcf` (or `/foreverchatfilter`), including optional Buy Me a Coffee support link (`https://buymeacoffee.com/foreverchatfilter`) via Settings and `/fcf support`.

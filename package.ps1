@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$tocPath = Join-Path $root 'ForeverFilter.toc'
+$tocPath = Join-Path $root 'ForeverChatFilter.toc'
 
 if (-not (Test-Path $tocPath)) {
-    throw "ForeverFilter.toc not found at $tocPath"
+    throw "ForeverChatFilter.toc not found at $tocPath"
 }
 
 $version = '1.0.0'
@@ -16,16 +16,16 @@ foreach ($line in Get-Content $tocPath) {
 }
 
 $distDir = Join-Path $root 'dist'
-$stageRoot = Join-Path $env:TEMP ("ForeverFilter_stage_" + [guid]::NewGuid().ToString('N'))
-$addonStage = Join-Path $stageRoot 'ForeverFilter'
-$zipPath = Join-Path $distDir "ForeverFilter-$version.zip"
+$stageRoot = Join-Path $env:TEMP ("ForeverChatFilter_stage_" + [guid]::NewGuid().ToString('N'))
+$addonStage = Join-Path $stageRoot 'ForeverChatFilter'
+$zipPath = Join-Path $distDir "ForeverChatFilter-$version.zip"
 
 try {
     New-Item -ItemType Directory -Force -Path $distDir | Out-Null
     New-Item -ItemType Directory -Force -Path $addonStage | Out-Null
 
     $includeItems = @(
-        'ForeverFilter.toc',
+        'ForeverChatFilter.toc',
         'LICENSE',
         'CHANGELOG.md',
         'Core',
