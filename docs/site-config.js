@@ -1,10 +1,10 @@
 window.SITE_CONFIG = {
-  addonName: "ForeverFilter",
-  version: "1.1.0",
+  addonName: "ForeverChatFilter",
+  version: "1.0.1",
   interfaceVersion: "16001",
-  authorName: "YOUR_USERNAME",
-  githubUrl: "https://github.com/YOUR_USERNAME/ForeverFilter",
-  curseforgeUrl: "https://www.curseforge.com/wow/addons/foreverfilter",
-  buyMeACoffeeUrl: "https://buymeacoffee.com/foreverfilter",
-  issuesUrl: "https://github.com/YOUR_USERNAME/ForeverFilter/issues",
+  authorName: "Skiddmurks",
+  githubUrl: "https://github.com/Skiddmurks/ForeverChatFilter",
+  curseforgeUrl: "https://www.curseforge.com/wow/addons/foreverchatfilter",
+  buyMeACoffeeUrl: "https://buymeacoffee.com/foreverchatfilter",
+  issuesUrl: "https://github.com/Skiddmurks/ForeverChatFilter/issues",
 };

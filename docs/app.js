@@ -6,10 +6,10 @@
   // Hydrate text and links from site-config.js
   function hydrateConfig() {
     var textMap = {
-      addonName: cfg.addonName || "ForeverFilter",
-      version: cfg.version ? "v" + cfg.version : "v1.1.0",
+      addonName: cfg.addonName || "ForeverChatFilter",
+      version: cfg.version ? "v" + cfg.version : "v1.0.0",
       interfaceVersion: cfg.interfaceVersion || "16001",
-      authorName: cfg.authorName || "YOUR_USERNAME",
+      authorName: cfg.authorName || "Skiddmurks",
     };
 
     var linkMap = {
@@ -34,7 +34,7 @@
     });
   }
 
-  // Interactive simulator mirroring ForeverFilter's Lua logic
+  // Interactive simulator mirroring ForeverChatFilter's Lua logic
   var PRESETS = {
     boosts: ["wts boost", "selling boost", "carry run", "mara boost", "wts + stockades"],
     rmt: ["cheap gold", "buy gold", "www.", ".com", "discord.gg/"],
@@ -98,15 +98,27 @@
   }
 
   function ruleMatches(rule, clean, deobf) {
-    var parts = rule.split("+").map(function (p) {
-      return p.trim().toLowerCase();
+    var tokenized = rule.toLowerCase().replace(/\s+-\s+/g, "\0-");
+    var chunks = tokenized.split("\0-");
+    var includes = (chunks[0] || "").split("+").map(function (p) {
+      return p.trim();
     }).filter(Boolean);
-    if (!parts.length) {
+    var excludes = chunks.slice(1).map(function (p) {
+      return p.trim();
+    }).filter(Boolean);
+    if (!includes.length) {
       return false;
     }
-    return parts.every(function (term) {
+    var incOk = includes.every(function (term) {
       return termMatches(term, clean, deobf);
     });
+    if (!incOk) {
+      return false;
+    }
+    var excHit = excludes.some(function (term) {
+      return termMatches(term, clean, deobf);
+    });
+    return !excHit;
   }
 
   function evaluateMessage(raw) {
