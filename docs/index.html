@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForeverChatFilter — Custom Chat Spam Filter for WoW Forever</title>
+  <meta name="description" content="A lightweight, zero-taint custom keyword chat spam filter, watchlist alerter, and soft-mute manager for World of Warcraft: Forever (Interface 16001)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2537' stroke='%234fd1ff' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='12' font-weight='800' fill='%234fd1ff'%3EFCF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css?v=1.0.3" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">FCF</span>
+        <span data-config-text="addonName">ForeverChatFilter</span>
+        <span class="brand-ver" data-config-text="version">v1.0.3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#commands">Commands</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-sm nav-github" data-config-href="githubUrl" href="https://github.com/Skiddmurks/ForeverChatFilter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-sm btn-coffee" data-config-href="buyMeACoffeeUrl" href="https://buymeacoffee.com/foreverchatfilter" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          WoW Forever &middot; Interface <span data-config-text="interfaceVersion">16001</span> &middot; MIT Open Source
+        </div>
+        <h1>Clean up Trade &amp; LFG chat in <span>WoW Forever</span></h1>
+        <p class="hero-sub">
+          Block custom keywords, <code>+</code> combos &amp; <code>-</code> exclusions, right-click any spammer to soft-mute, track blocks right inside the chat box, and get Watchlist alert banners with one-click whisper.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-config-href="curseforgeUrl" href="https://www.curseforge.com/wow/addons/foreverchatfilter" target="_blank" rel="noopener noreferrer">Download on CurseForge</a>
+          <a class="btn" data-config-href="githubUrl" href="https://github.com/Skiddmurks/ForeverChatFilter" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+          <a class="btn btn-coffee" data-config-href="buyMeACoffeeUrl" href="https://buymeacoffee.com/foreverchatfilter" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        </div>
+
+        <div class="trust-row">
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Zero Taint</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>16001 Secret-Safe</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Zero External Libraries</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Zero Fragile XML Templates</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Simulator -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Try the Filter Engine</h2>
+          <p>Toggle presets and click a sample Trade/LFG message (or type your own) to see how ForeverChatFilter reacts in-game.</p>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-bar">
+            <div class="sim-title">
+              <span>ForeverChatFilter Simulator</span>
+              <span class="status-pill">ACTIVE</span>
+            </div>
+            <div class="preset-toggles">
+              <button type="button" class="toggle-pill active" aria-pressed="true" data-preset-toggle="boosts">+Boosts</button>
+              <button type="button" class="toggle-pill active" aria-pressed="true" data-preset-toggle="rmt">+Gold/RMT</button>
+              <button type="button" class="toggle-pill active" aria-pressed="true" data-preset-toggle="guild">+Guild</button>
+              <button type="button" class="toggle-pill watch active" aria-pressed="true" data-preset-toggle="watch">Watch: lfm + brd</button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-input-row">
+              <input id="sim-input" class="sim-input" type="text" value="WTS Mara b.0.0.s.t 300 mobs fast xp!" aria-label="Sample chat message" />
+              <button id="sim-test-btn" type="button" class="btn btn-primary">Test Msg</button>
+            </div>
+
+            <div id="sim-result" class="sim-result" aria-live="polite"></div>
+
+            <div class="sample-row">
+              <span class="sample-label">Samples:</span>
+              <button type="button" class="sample-btn" data-sample-msg="WTS Mara b.0.0.s.t 300 mobs fast xp!">Mara b.0.0.s.t</button>
+              <button type="button" class="sample-btn" data-sample-msg="LFM BRD Emperor need tank + healer">LFM BRD</button>
+              <button type="button" class="sample-btn" data-sample-msg="Cheap gold at www.example.com">Gold/RMT Ad</button>
+              <button type="button" class="sample-btn" data-sample-msg="Guild &lt;Ironforge&gt; is recruiting all!">Guild Spam</button>
+              <button type="button" class="sample-btn" data-sample-msg="WTS boost for barrow deeps run">Whitelist Override</button>
+              <button type="button" class="sample-btn" data-sample-msg="LFM Wailing Caverns need tank and healer">Normal Chat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything You Need, Nothing Bloated</h2>
+          <p>Designed specifically for the WoW Forever (<code>16001</code>) modern client with strict <code>SecretInChatMessagingLockdown</code> safety.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">+</div>
+            <h3>Keywords, Combos &amp; Exclusions</h3>
+            <p>Block single words, <code>+</code> AND-combos, and <code>-</code> exclusions like <code>wts + boost - free</code>. Toggle <strong>ANY</strong>/<strong>WORD</strong>, pause rules individually, search your list, and track hit counts.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">!</div>
+            <h3>Watchlist Banner &amp; Whisper</h3>
+            <p>Get alerted for groups you <em>want</em> (<code>lfm + strat - live</code>) with a fade-out on-screen banner, one-click <strong>Whisper</strong>, custom sound picker, and dungeon/raid quiet mode.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">M</div>
+            <h3>Right-Click Soft-Mute</h3>
+            <p>Right-click any player&rsquo;s name in chat to soft-mute for <code>30m</code> or permanently without touching Blizzard&rsquo;s 50-slot Ignore cap &mdash; plus optional auto-mute after repeat blocks.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">#</div>
+            <h3>Channel Target &amp; Anti-Spam</h3>
+            <p>Filter <strong>ALL</strong>, <strong>ONLY</strong>, or <strong>EXCLUDE</strong> public channels. Catches leetspeak, stretched letters, fuzzy duplicates, burst floods, raid icons, ALL-CAPS, link walls, and symbol walls.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">S</div>
+            <h3>Strict 16001 Lockdown Safety</h3>
+            <p>Uses <code>ChatFrameUtil.AddMessageEventFilter</code> with <code>canaccessvalue</code> / <code>issecretvalue</code> guards before inspecting strings and returns strictly <code>true</code>/<code>false</code> for zero chat taint.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⇄</div>
+            <h3>Chat Counter &amp; Import/Export</h3>
+            <p>Built-in <code>FCF: X</code> counter on the chat layer (<strong>Shift + Drag</strong> to move, <strong>Shift + Right-Click</strong> to reset), live Blocked Log search with <strong>Test</strong>/<strong>Off</strong>/<strong>Mute</strong> actions, and shareable rule lists.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Commands -->
+    <section class="section" id="install">
+      <div class="container two-col">
+        <div>
+          <div class="section-head">
+            <h2>Installation</h2>
+            <p>Install via CurseForge or drop the folder in manually.</p>
+          </div>
+
+          <ol class="steps-list">
+            <li>Download from <strong>CurseForge</strong> (select the <strong>WoW Forever</strong> game flavor) or extract the release <code>.zip</code>.</li>
+            <li>Place the <code>ForeverChatFilter</code> folder inside your Forever AddOns directory:</li>
+            <li>Run <code>/reload</code> or restart WoW, then type <code>/fcf</code> to open the window.</li>
+          </ol>
+
+          <div class="copy-box">
+            <code id="install-path">World of Warcraft\_forever_\Interface\AddOns\ForeverChatFilter\</code>
+            <button id="copy-path-btn" type="button" class="btn btn-sm">Copy</button>
+          </div>
+        </div>
+
+        <div id="commands">
+          <div class="section-head">
+            <h2>Slash Commands</h2>
+            <p>Use <code>/fcf</code> or <code>/foreverchatfilter</code> anytime in-game.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/fcf</code></td>
+                  <td>Open or close the ForeverChatFilter window</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf add &lt;keyword&gt;</code></td>
+                  <td>Block keyword (<code>=</code> whole word, <code>+</code> combo, <code>-</code> exclude)</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf remove &lt;keyword&gt;</code></td>
+                  <td>Remove a blocked keyword</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf watch &lt;keyword&gt;</code></td>
+                  <td>Add a Watchlist alert rule</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf allow &lt;word&gt;</code></td>
+                  <td>Add a whitelist override word</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf mute &lt;player&gt; [mins]</code></td>
+                  <td>Soft-mute a player (default permanent)</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf unmute &lt;player&gt;</code></td>
+                  <td>Remove a player from soft-mute</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf export</code> / <code>/fcf import</code></td>
+                  <td>Open the Import / Export dialog</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf counter [reset]</code></td>
+                  <td>Show/hide chat counter (or reset position)</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf list</code> / <code>/fcf log</code></td>
+                  <td>List rules &amp; mutes, or open Blocked Log tab</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf toggle</code></td>
+                  <td>Pause or resume filtering</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf test &lt;msg&gt;</code></td>
+                  <td>Test a sample message against your rules</td>
+                </tr>
+                <tr>
+                  <td><code>/fcf debug</code> / <code>/fcf support</code></td>
+                  <td>Print diagnostics or copy support link</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <h2>Support ForeverChatFilter</h2>
+            <p>
+              ForeverChatFilter is <strong>100% free and open-source</strong> under the MIT License. Donations never unlock in-game features &mdash; if it keeps your Trade &amp; LFG chat clean, buying a coffee helps support updates for WoW Forever!
+            </p>
+          </div>
+          <a class="btn btn-coffee" data-config-href="buyMeACoffeeUrl" href="https://buymeacoffee.com/foreverchatfilter" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong data-config-text="addonName">ForeverChatFilter</strong> &middot; Created by <span data-config-text="authorName">Skiddmurks</span> &middot; MIT License
+        </div>
+        <div class="footer-links">
+          <a data-config-href="curseforgeUrl" href="https://www.curseforge.com/wow/addons/foreverchatfilter" target="_blank" rel="noopener noreferrer">CurseForge</a>
+          <a data-config-href="githubUrl" href="https://github.com/Skiddmurks/ForeverChatFilter" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a data-config-href="issuesUrl" href="https://github.com/Skiddmurks/ForeverChatFilter/issues" target="_blank" rel="noopener noreferrer">Report Bug</a>
+          <a data-config-href="buyMeACoffeeUrl" href="https://buymeacoffee.com/foreverchatfilter" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        </div>
+      </div>
+      <div class="disclaimer">
+        World of Warcraft is a trademark of Blizzard Entertainment, Inc. ForeverChatFilter is an independent community addon and is not affiliated with or endorsed by Blizzard Entertainment.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site-config.js?v=1.0.3"></script>
+  <script src="./app.js?v=1.0.3"></script>
+</body>
+</html>
