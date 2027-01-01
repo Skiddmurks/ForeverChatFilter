@@ -11,7 +11,7 @@ A lightweight **custom keyword chat spam filter, watchlist alerter, and soft-mut
 - **Whitelist Overrides:** Always allow messages containing whitelisted words (still triggers Watchlist alerts).
 - **Watchlist Alerts & Banner:** Highlighted chat alert, fade-out on-screen banner with one-click **Whisper**, selectable built-in sounds, and dungeon/raid quiet mode.
 - **Right-Click Soft-Mute & Auto-Mute:** Right-click any player name in chat to soft-mute (`30m` or Permanent) without using Blizzard's 50-slot Ignore cap, plus optional auto-mute after repeat blocks.
-- **Integrated Chat-Box Counter:** Compact `FCF: X` pill anchored beside the chat frame tabs (left-click **Blocked Log**, right-click pause/resume, `/fcf counter` to toggle), plus optional draggable floating badge.
+- **Movable Chat-Box Counter:** Compact `FCF: X` pill on the chat layer (left-click **Blocked Log**, right-click pause/resume, **Shift + Drag** to move, **Shift + Right-Click** or `/fcf counter reset` to dock back).
 - **Per-Channel Targeting:** Filter `ALL`, `ONLY`, or `EXCLUDE` specific public channels (`trade, services, lookingforgroup, world`).
 - **7 One-Click Presets:** `+Boosts`, `+Summons`, `+Gold/RMT`, `+Guild`, `+GDKP`, `+Layers`, `+Services`.
 - **Smart Anti-Spam:** Leetspeak & stretched-letter anti-obfuscation (`b00st`, `booooost`), fuzzy duplicates, burst flood limit, raid icons, ALL-CAPS, link walls (`4+`), and symbol walls — all with tunable Settings steppers.
@@ -38,8 +38,7 @@ World of Warcraft\_forever_\Interface\AddOns\ForeverChatFilter\
 | `/fcf watch <keyword>` | Add Watchlist alert rule |
 | `/fcf mute <player> [mins]` | Soft-mute player (default permanent) |
 | `/fcf unmute <player>` | Remove soft-mute |
-| `/fcf counter` | Show/hide chat-box blocked counter |
-| `/fcf badge` | Show/hide floating counter badge |
+| `/fcf counter [reset]` | Show/hide chat counter (or reset position) |
 | `/fcf export` / `/fcf import` | Open Import/Export dialog |
 | `/fcf list` | Print keywords, whitelist, watch & mutes |
 | `/fcf log` | Open Blocked Log tab |
